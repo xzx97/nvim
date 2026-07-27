@@ -6,12 +6,9 @@ vim.opt.runtimepath:append('~/.config/nvim')
 
 --
 -- Add lazy to path
-require("utils")
-
 require("core")
-
+require("utils")
 require("plugins")
-
 require("lsp")
 
 -- 加载 autoload.lua 递归加载 plugins 目录
