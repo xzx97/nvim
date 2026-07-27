@@ -1,14 +1,15 @@
 # 🚀 Neovim 0.11 高效配置指南 (Ultimate Cheat Sheet)
 
-欢迎使用精心打磨的现代化 Neovim 0.11 配置！本配置结合了 **Neovim 0.11 原生 LSP 特性**、**Rust 驱动的高性能补全 (Blink.cmp)**、**Yazi 终端文件管理器** 与 **Trouble 诊断面板**。
-
-本指南旨在帮助你快速掌握所有快捷键与高效工作流，将这套配置的能力运用到极致。
+欢迎使用精心打磨的现代化 Neovim 0.11 配置！本配置结合了 **Neovim 0.11 原生 LSP 特性**、**Rust 驱动的高性能补全 (Blink.cmp)**、**C 语言加速搜索 (Telescope FZF)**、**Conform 自动格式化**、**WhichKey 快捷键提示** 与 **Yazi 终端文件管理器**。
 
 ---
 
-## ⌨️ 核心 Leader 键说明
+## ⌨️ 核心 Leader 键与快捷键提示 (`which-key.nvim`)
 
-本配置的全局 **Leader 键** 设定为 **分号 `;`**。在后续快捷键说明中，`<leader>` 即代表按 `;`。
+本配置的全局 **Leader 键** 设定为 **分号 `;`**。
+
+- **按 `;` 并稍作停顿**：底部会自动弹出半透明提示面板，显示所有可用快捷键。
+- **`<leader>?`**：弹窗查看当前 Buffer 的所有局部快捷键。
 
 ---
 
@@ -62,15 +63,17 @@
 | **`<C-k>`** | 查看函数签名提示 (Signature Help) |
 | **`<leader>rn`** / `grn` | 重命名变量/函数 (Rename Symbol) |
 | **`<leader>ca`** / `gra` | 呼出代码重构建议 (Code Action / 自动修复) |
-| **`<leader>f`** | 格式化当前文件 (Format Document) |
+| **`<leader>f`** | 格式化当前文件 (`conform.nvim` 异步格式化) |
+
+> 💡 **自动格式化**：保存文件时 (`:w`)，系统会自动调用 `conform.nvim` 异步运行当前语言的格式化工具（如 `ruff` / `stylua` / `clang-format`）。
 
 ---
 
 ## 📂 文件管理与全局搜索
 
-本配置集成了 **Telescope 模糊搜索**、**Yazi 终端文件管理器** 与 **NvimTree 侧边栏** 三大利器：
+集成 **Telescope (C 语言 FZF 扩展加速)**、**Yazi 终端文件管理器** 与 **NvimTree 侧边栏**：
 
-### 1. 模糊搜索 (`Telescope`)
+### 1. 极速模糊搜索 (`Telescope` + `fzf-native`)
 - **`<leader>p`**：根据文件名快速搜索项目文件 (Find Files)
 - **`<leader>P`**：根据文本内容全文搜索项目 (Live Grep)
 - **`<C-q>`**：查看最近打开的历史文件 (Old Files)
@@ -106,8 +109,9 @@
 
 ---
 
-## 🐙 Git 协作与版本控制
+## 🐙 Git 协作与状态栏 (`lualine.nvim` + `gitsigns`)
 
+- **底部状态栏 (`lualine`)**：右下角以 `⚙ basedpyright, ruff` 形式实时显示当前文件挂载的活跃 LSP 服务端，左下角显示 Git 分支与改动行数。
 - **`lewis6991/gitsigns.nvim`**：在行号旁实时以彩色符号显示代码的增加（`+`）、修改（`~`）与删除（`-`）。
 - **`tpope/vim-fugitive`**：运行 `:Git` / `:Gdiffsplit` 执行全功能 Git 操作与 Commit/Diff。
 - **`rhysd/conflict-marker.vim`**：合并分支发生冲突时，自动高亮 Git 冲突标记并协助跳转与解决。
