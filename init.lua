@@ -1,24 +1,14 @@
 -- ~/.config/nvim/init.lua
 
--- 设置 Neovim 的运行时路径，确保 lua 目录在路径中
-
-vim.opt.runtimepath:append('~/.config/nvim')
-
---
--- Add lazy to path
+-- 1. 设置核心配置与按键映射 (先于 lazy.nvim 以保证 mapleader 生效)
 require("core")
+
+-- 2. 引导与初始化 lazy.nvim 插件管理器
 require("utils")
-require("plugins")
+
+-- 3. 加载 LSP 与诊断配置
 require("lsp")
 
--- 加载 autoload.lua 递归加载 plugins 目录
--- local load_plugins = require("utils.autoload")
+-- 4. 设置默认主题
+pcall(vim.cmd.colorscheme, "catppuccin")
 
--- 调用 lazy.nvim 并自动加载 plugins/
--- require("lazy").setup(load_plugins("plugins"))
--- 
--- require("lazy").setup(load_plugins("core"))
--- 
--- require("lazy").setup(load_plugins("lsp"))
-
-vim.cmd [[colorscheme catppuccin]]

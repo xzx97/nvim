@@ -1,3 +1,2 @@
-local load_plugins = require("utils.autoload")
-
-load_plugins("core")
+require("core.basic")
+require("core.keybindings")

@@ -1,3 +1,2 @@
-require("lazy").setup({
-	{ import = "plugins" },
-})
+return {}
+
