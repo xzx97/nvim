@@ -52,18 +52,10 @@ return {
 				['<M-i>'] = { 'show', 'show_documentation', 'hide_documentation' },
 				['<C-e>'] = { 'hide', 'fallback' },
 
-				['<Tab>'] = {
-					function(cmp)
-						if cmp.snippet_active() then
-							return cmp.accept()
-						else
-							return cmp.select_and_accept()
-						end
-					end,
-					'snippet_forward',
-					'fallback'
-				},
-				['<S-Tab>'] = { 'snippet_backward', 'fallback' },
+				['<CR>'] = { 'accept', 'fallback' },
+
+				['<Tab>'] = { 'select_next', 'snippet_forward', 'fallback' },
+				['<S-Tab>'] = { 'select_prev', 'snippet_backward', 'fallback' },
 
 				['<Up>'] = { 'select_prev', 'fallback' },
 				['<Down>'] = { 'select_next', 'fallback' },
