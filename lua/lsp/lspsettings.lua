@@ -1,21 +1,44 @@
--- Global mappings.
--- See `:help vim.diagnostic.*` for documentation on any of the below functions
-vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float)
-vim.keymap.set("n", "[d", vim.diagnostic.goto_prev)
-vim.keymap.set("n", "]d", vim.diagnostic.goto_next)
-vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist)
+-- Neovim 0.11 现代化 Diagnostic 配置与图标
+vim.diagnostic.config({
+	virtual_text = true,
+	signs = {
+		text = {
+			[vim.diagnostic.severity.ERROR] = "✘",
+			[vim.diagnostic.severity.WARN]  = "▲",
+			[vim.diagnostic.severity.HINT]  = "⚑",
+			[vim.diagnostic.severity.INFO]  = "»",
+		},
+	},
+	update_in_insert = false,
+	severity_sort = true,
+	float = {
+		border = "rounded",
+		source = "always",
+	},
+})
 
--- Use LspAttach autocommand to only map the following keys
--- after the language server attaches to the current buffer
+-- 全局诊断快捷键
+vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { silent = true, desc = "Open Diagnostic Float" })
+vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { silent = true, desc = "Previous Diagnostic" })
+vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { silent = true, desc = "Next Diagnostic" })
+vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { silent = true, desc = "Diagnostic Quickfix List" })
+
+-- LspAttach 自动命令：在 LSP 成功附加到 Buffer 时生效
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("UserLspConfig", {}),
 	callback = function(ev)
-		-- Enable completion triggered by <c-x><c-o>
+		local client = vim.lsp.get_client_by_id(ev.data.client_id)
+		
+		-- 1. Neovim 0.11 原生开启 Inlay Hints (行内类型与参数提示)
+		if client and client:supports_method("textDocument/inlayHint", ev.buf) then
+			vim.lsp.inlay_hint.enable(true, { buf = ev.buf })
+		end
+
+		-- 2. 设置补全触发 (OmniFunc)
 		vim.bo[ev.buf].omnifunc = "v:lua.vim.lsp.omnifunc"
 
-		-- Buffer
-		-- See `:help vim.lsp.*` for documentation on any of the below functions
-		local opts = { buffer = ev.buf }
+		-- 3. Buffer 级别的 LSP 快捷键绑定
+		local opts = { buffer = ev.buf, silent = true }
 		vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
 		vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
 		vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
@@ -35,3 +58,4 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		end, opts)
 	end,
 })
+
