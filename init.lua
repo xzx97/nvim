@@ -10,5 +10,6 @@ require("utils")
 require("lsp")
 
 -- 4. 设置默认主题
-pcall(vim.cmd.colorscheme, "catppuccin")
+pcall(vim.cmd.colorscheme, "tokyonight-night")
+
 
