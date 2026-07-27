@@ -49,7 +49,7 @@ return {
 			fuzzy = { implementation = "prefer_rust" },
 
 			keymap = {
-				['<M-space>'] = { 'show', 'show_documentation', 'hide_documentation' },
+				['<M-i>'] = { 'show', 'show_documentation', 'hide_documentation' },
 				['<C-e>'] = { 'hide', 'fallback' },
 
 				['<Tab>'] = {
