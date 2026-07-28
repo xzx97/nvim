@@ -65,9 +65,10 @@
 | **`<C-k>`** | 查看函数签名提示 (Signature Help) |
 | **`<leader>rn`** / `grn` | 重命名变量/函数 (Rename Symbol) |
 | **`<leader>ca`** / `gra` | 呼出代码重构建议 (Code Action / 自动修复) |
-| **`<leader>f`** | 格式化当前文件 (`conform.nvim` 异步格式化) |
+| **`<leader>f`** | 手动格式化当前文件 (`conform.nvim` 异步格式化) |
+| **`<leader>uf`** | 开关保存自动格式化开关 (`:FormatToggle`) |
 
-> 💡 **自动格式化**：保存文件时 (`:w`)，系统会自动调用 `conform.nvim` 异步运行当前语言的格式化工具（如 `ruff` / `stylua` / `clang-format`）。
+> 💡 **安全代码格式化**：为了防止在公共/开源项目中提交无关的代码格式修改，**保存自动格式化（Format-on-Save）默认设为关闭**。保存文件 (`:w`) 不会改动任何格式。如需格式化代码，可手动按 `;f` 格式化，或按 `;uf` (或输入 `:FormatToggle`) 为当前项目临时开启保存自动格式化。
 
 ---
 
