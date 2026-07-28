@@ -23,6 +23,17 @@ vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { silent = true, desc = "Pre
 vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { silent = true, desc = "Next Diagnostic" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { silent = true, desc = "Diagnostic Quickfix List" })
 
+-- 切换 Inlay Hints 行内类型提示开关
+vim.keymap.set("n", "<leader>uh", function()
+	local is_enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
+	vim.lsp.inlay_hint.enable(not is_enabled, { bufnr = 0 })
+	if not is_enabled then
+		vim.notify("Inlay Hints ENABLED (行内提示已开启)", vim.log.levels.INFO)
+	else
+		vim.notify("Inlay Hints DISABLED (行内提示已关闭)", vim.log.levels.WARN)
+	end
+end, { silent = true, desc = "Toggle Inlay Hints" })
+
 -- LspAttach 自动命令：在 LSP 成功附加到 Buffer 时生效
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("UserLspConfig", {}),
