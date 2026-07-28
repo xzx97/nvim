@@ -9,9 +9,9 @@ lspconfig.basedpyright.setup({
 				-- Ignore all files for analysis to exclusively use Ruff for linting
 				ignore = { '*' },
 				inlayHints = {
-					variableTypes = false,       -- 禁用臃肿/重复的局部变量类型推导
+					variableTypes = true,        -- 保留变量类型提示（已通过 ruff.lua 去重，单份正常显示）
 					functionReturnTypes = true,  -- 保留函数返回类型提示
-					callArgumentNames = "off",   -- 禁用冗余参数名提示
+					callArgumentNames = "off",   -- 禁用参数名提示（减少冗余）
 					genericTypes = false,
 				},
 			},

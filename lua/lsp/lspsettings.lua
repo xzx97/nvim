@@ -25,9 +25,11 @@ vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { silent = true, des
 
 -- 切换 Inlay Hints 行内类型提示开关
 vim.keymap.set("n", "<leader>uh", function()
-	local is_enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
-	vim.lsp.inlay_hint.enable(not is_enabled, { bufnr = 0 })
-	if not is_enabled then
+	local bufnr = vim.api.nvim_get_current_buf()
+	local current_state = vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr })
+	local target_state = not current_state
+	vim.lsp.inlay_hint.enable(target_state, { bufnr = bufnr })
+	if target_state then
 		vim.notify("Inlay Hints ENABLED (行内提示已开启)", vim.log.levels.INFO)
 	else
 		vim.notify("Inlay Hints DISABLED (行内提示已关闭)", vim.log.levels.WARN)
