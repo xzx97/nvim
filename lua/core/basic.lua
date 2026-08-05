@@ -1,6 +1,8 @@
 -- Encoding
 vim.g.encoding = "UTF-8"
 vim.o.fileencoding = "utf-8"
+-- Truecolor support
+vim.opt.termguicolors = true
 -- Show line number
 vim.opt.number = true
 -- Ignore case
