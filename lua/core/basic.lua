@@ -27,7 +27,44 @@ vim.o.scrolloff = 8
 vim.o.sidescrolloff = 8
 
 -- clipboard
-vim.o.clipboard = "unnamed"
+local has_gui_display = (vim.env.DISPLAY and vim.env.DISPLAY ~= "") or (vim.env.WAYLAND_DISPLAY and vim.env.WAYLAND_DISPLAY ~= "")
+if not has_gui_display then
+  local function osc52_copy(lines)
+    local text = table.concat(lines, "\n")
+    local b64 = vim.base64.encode(text)
+    local osc_seq = string.format("\27]52;c;%s\27\\", b64)
+    local passthrough_seq = string.format("\27Ptmux;\27%s\27\\", osc_seq)
+
+    local ok, tty = pcall(io.open, "/dev/tty", "w")
+    if ok and tty then
+      tty:write(osc_seq)
+      tty:write(passthrough_seq)
+      tty:flush()
+      tty:close()
+    else
+      io.stdout:write(osc_seq)
+      io.stdout:write(passthrough_seq)
+      io.stdout:flush()
+    end
+  end
+
+  vim.g.clipboard = {
+    name = "OSC 52 (TTY & Passthrough)",
+    copy = {
+      ["+"] = osc52_copy,
+      ["*"] = osc52_copy,
+    },
+    paste = {
+      ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
+      ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
+    },
+  }
+end
+vim.opt.clipboard = "unnamedplus"
+
+
+
+
 
 -- True Color 支持 (解决终端/Tmux 中光标颜色暗淡、无法呈现真彩色的问题)
 vim.opt.termguicolors = true
