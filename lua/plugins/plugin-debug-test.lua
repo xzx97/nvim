@@ -10,10 +10,13 @@ return {
 						show = true,
 						sections = { "watches", "scopes", "exceptions", "breakpoints", "threads", "repl" },
 						default_section = "scopes",
+						controls = { enabled = true },
 					},
 					windows = {
-						height = 14,
+						size = 0.28,
+						position = "below",
 					},
+					auto_toggle = true,
 				},
 			},
 			{
