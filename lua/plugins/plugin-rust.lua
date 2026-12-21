@@ -2,7 +2,7 @@ return {
 	-- Rust 终极开发插件：自动接管本地 rust-analyzer、宏展开、单测与 codelldb 断点调试
 	{
 		"mrcjkb/rustaceanvim",
-		version = "^6",
+		version = "^9",
 		lazy = false, -- 官方要求不懒加载（内部已按 ft = rust 延迟）
 		init = function()
 			vim.g.rustaceanvim = {
