@@ -9,7 +9,8 @@ require("utils")
 -- 3. 加载 LSP 与诊断配置
 require("lsp")
 
--- 4. 设置默认主题
-pcall(vim.cmd.colorscheme, "tokyonight-night")
-
-
+-- 4. 加载全局主题联动 (theme-switch)，若未生成则回退到 tokyonight-night
+local ok_unified = pcall(require, "active_theme")
+if not ok_unified then
+	pcall(vim.cmd.colorscheme, "tokyonight-night")
+end

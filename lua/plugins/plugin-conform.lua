@@ -39,6 +39,8 @@ return {
 				python = { "ruff_format", "isort" },
 				c = { "clang-format" },
 				cpp = { "clang-format" },
+				rust = { "rustfmt" },
+				toml = { "taplo" },
 			},
 			format_on_save = function(bufnr)
 				-- 如果全局或当前 Buffer 禁用了自动格式化，则不执行

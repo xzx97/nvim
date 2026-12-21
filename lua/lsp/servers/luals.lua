@@ -1,13 +1,13 @@
-local lspconfig = require('lspconfig')
-
-lspconfig.lua_ls.setup {
+vim.lsp.config("lua_ls", {
 	settings = {
 		Lua = {
 			diagnostics = {
-				globals = { 'vim' }
-			}
+				globals = { "vim" },
+			},
+			hint = {
+				enable = true,
+			},
 		},
-		['lua_ls'] = {
-		}
-	}
-}
+	},
+})
+vim.lsp.enable("lua_ls")

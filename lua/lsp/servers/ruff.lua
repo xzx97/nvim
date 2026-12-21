@@ -1,13 +1,12 @@
-local lspconfig = require('lspconfig')
-
-lspconfig.ruff.setup({
+vim.lsp.config("ruff", {
 	on_attach = function(client)
-		-- 让 Ruff 只专注 Linting 和格式化，禁止输出行内类型提示，避免与 Basedpyright 重复
+		-- 让 Ruff 只专注 Linting 与格式化，避免与 Basedpyright 行内提示重复
 		client.server_capabilities.inlayHintProvider = false
 	end,
 	init_options = {
 		settings = {
-			logLevel = 'debug',
-		}
-	}
+			logLevel = "warn",
+		},
+	},
 })
+vim.lsp.enable("ruff")

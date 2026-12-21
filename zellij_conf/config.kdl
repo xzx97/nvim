@@ -4,8 +4,14 @@
 default_mode "normal"
 mouse_mode true
 copy_on_select true
-theme "catppuccin-mocha"
+theme "claude-paper"
 scrollback_editor "nvim"
+default_layout "compact-geek"
+ui {
+    pane_frames {
+        rounded_corners true
+    }
+}
 
 // 快捷键配置 (兼容 tmux 习惯与 vim-tmux-navigator)
 keybinds {

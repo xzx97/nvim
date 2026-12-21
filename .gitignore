@@ -1,0 +1,12 @@
+# Runtime / machine-generated files (managed by theme-switch or downloaded locally)
+lua/active_theme.lua
+*.bak
+*.swp
+*.swo
+.DS_Store
+
+# Zellij runtime generated assets & wasm plugins
+zellij_conf/config.kdl.bak
+zellij_conf/plugins/*.wasm
+zellij_conf/themes/unified-themes.kdl
+zellij_conf/layouts/compact-geek.kdl

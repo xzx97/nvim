@@ -1,40 +1,67 @@
 return {
 	{
-		"williamboman/mason.nvim",
+		"mason-org/mason.nvim",
 		version = "*",
 		dependencies = {
-			"williamboman/mason-lspconfig.nvim",
-			"neovim/nvim-lspconfig"
+			"mason-org/mason-lspconfig.nvim",
+			"neovim/nvim-lspconfig",
+			"WhoIsSethDaniel/mason-tool-installer.nvim",
 		},
 		config = function()
-			require("mason").setup {
+			require("mason").setup({
 				ui = {
+					border = "rounded",
 					icons = {
 						package_installed = "✓",
 						package_pending = "➜",
 						package_uninstalled = "✗",
 					},
 				},
-			}
-			require("mason-lspconfig").setup {
+			})
+
+			-- 由 lua/lsp/servers/ 与 rustaceanvim 统一管理启用，关闭 automatic_enable 避免重复挂载
+			require("mason-lspconfig").setup({
+				automatic_enable = false,
 				ensure_installed = {
 					"lua_ls",
 					"basedpyright",
 					"ruff",
-				}
-			}
-		end
+					"clangd",
+					"taplo",
+					"yamlls",
+					"jsonls",
+					"bashls",
+					"marksman",
+				},
+			})
+
+			-- 自动安装调试器与格式化工具（codelldb 供 Rust/C++ DAP；Python 工具 cmake/debugpy/clang-format 由 uv 或系统提供）
+			require("mason-tool-installer").setup({
+				ensure_installed = {
+					"codelldb",
+					"stylua",
+				},
+				auto_update = false,
+				run_on_start = true,
+			})
+		end,
 	},
 
 	{
-		"glepnir/lspsaga.nvim", -- LSP UI 增强
-		config = function()
-			require("lspsaga").setup({
-				lightbulb = {
-					enable = true,
-					sign   = false
-				}
-			})
-		end,
+		"nvimdev/lspsaga.nvim",
+		event = "LspAttach",
+		dependencies = {
+			"nvim-treesitter/nvim-treesitter",
+			"nvim-tree/nvim-web-devicons",
+		},
+		opts = {
+			lightbulb = {
+				enable = true,
+				sign = false,
+			},
+			symbol_in_winbar = {
+				enable = false, -- 由 dropbar.nvim 提供更现代的顶部面包屑导航
+			},
+		},
 	},
 }

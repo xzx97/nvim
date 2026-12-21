@@ -5,10 +5,17 @@ return {
 		opts = {
 			preset = "classic",
 			spec = {
-				{ "<leader>c", group = "Code / LSP / Symbols" },
-				{ "<leader>x", group = "Diagnostics / Trouble" },
-				{ "<leader>w", group = "Workspace" },
+				{ "<leader>a", group = "Antigravity / AI Context" },
+				{ "<leader>c", group = "Code / LSP / Rust / C++" },
+				{ "<leader>d", group = "Debug (DAP)" },
+				{ "<leader>g", group = "Git / Diffview / Review" },
 				{ "<leader>r", group = "Rename / Resume" },
+				{ "<leader>s", group = "Search & Replace" },
+				{ "<leader>t", group = "Test (Neotest)" },
+				{ "<leader>u", group = "UI / Toggles" },
+				{ "<leader>w", group = "Workspace" },
+				{ "<leader>x", group = "Diagnostics (Trouble)" },
+				{ "gp", group = "Peek (Glance)" },
 			},
 		},
 		keys = {
