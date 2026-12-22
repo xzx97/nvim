@@ -2,6 +2,7 @@
 
 // 基础外观与设置
 default_mode "normal"
+on_force_close "quit"
 mouse_mode true
 copy_on_select true
 theme "claude-paper"
