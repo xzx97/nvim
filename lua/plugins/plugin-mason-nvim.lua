@@ -20,11 +20,11 @@ return {
 			})
 
 			-- 由 lua/lsp/servers/ 与 rustaceanvim 统一管理启用，关闭 automatic_enable 避免重复挂载
+			-- 注：基于 Python venv 的 LSP（basedpyright / cmake）由 uv tool 管理，避免系统缺少 python3.12-venv 导致 Mason venv 损坏
 			require("mason-lspconfig").setup({
 				automatic_enable = false,
 				ensure_installed = {
 					"lua_ls",
-					"basedpyright",
 					"ruff",
 					"clangd",
 					"taplo",
